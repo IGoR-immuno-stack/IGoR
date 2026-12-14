@@ -1,6 +1,6 @@
 #
-# runner:
-#   - catalysis-zie.inria.fr / macOSX-arm64 / self-hosted
+# self-hosted runner: catalysis-zie.inria.fr
+#   labels: self-hosted / macosx-arm64 / catalysis-zie.inria.fr
 #
 #
 
@@ -59,13 +59,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os:
-          - self-hosted
-          - ubuntu-latest
-          - macos-15-intel
-          # - macos-latest
-          - windows-latest
-    runs-on: ${{ matrix.os }}
+        # os is the job's identity in the step conditions; runner is the actual runs-on target.
+        # The self-hosted entry pins the Mac of catalysis-zie.inria.fr by its own label, so the
+        # job cannot land on any other self-hosted runner of the repository or organization.
+        include:
+          - os: self-hosted
+            runner: [self-hosted, macosx-arm64, catalysis-zie.inria.fr]
+          - os: ubuntu-latest
+            runner: ubuntu-latest
+          - os: macos-15-intel
+            runner: macos-15-intel
+          # - os: macos-latest
+          #   runner: macos-latest
+          - os: windows-latest
+            runner: windows-latest
+    runs-on: ${{ matrix.runner }}
 
     # pull-requests: write for the coverage comment. Naming any permission sets the others to
     # none, so contents: read stays for the checkout.
