@@ -15,10 +15,12 @@ on:
   schedule:
     - cron: "0 2 * * *" # tous les jours à 02:00 UTC
 
-# # stop previous workflows in case on multiple pushes
-# concurrency:
-#   group: ${{ github.workflow }}-${{ github.ref }}
-#   cancel-in-progress: true
+# Stop previous runs of this workflow on the same ref in case of multiple pushes: only the
+# latest one keeps running. Push and pull_request runs use different refs, so they never
+# cancel each other.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   # A push to a branch with an open pull request is built once, by the pull request's run, which
