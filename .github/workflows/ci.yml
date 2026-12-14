@@ -276,7 +276,10 @@ jobs:
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -q -m "Badges of $GITHUB_SHA"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" badges
+          # The token goes into the git config, not into the push URL: a failed push would
+          # otherwise print the URL, token included, in the run logs.
+          git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "https://github.com/"
+          git push -q -f "https://github.com/${GITHUB_REPOSITORY}.git" badges
 
   nightly-build:
     runs-on: ubuntu-latest
