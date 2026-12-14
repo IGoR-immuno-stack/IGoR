@@ -83,6 +83,8 @@ jobs:
 
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # for git info
 
       - name: Setup pixi
         if: matrix.os != 'self-hosted'
@@ -90,11 +92,6 @@ jobs:
         with:
           pixi-version: v0.69.0
           cache: true
-
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0  # for git info
 
       - name: Initialize submodules
         run: pixi run submodule-update
